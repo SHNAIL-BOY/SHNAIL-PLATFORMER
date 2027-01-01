@@ -1,4 +1,4 @@
-const CACHE_NAME = "shnail-cache-v2";
+const CACHE_NAME = "shnail-cache-v3";
 
 const FILES_TO_CACHE = [
     "./offline.html"
