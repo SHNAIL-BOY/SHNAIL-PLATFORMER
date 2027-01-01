@@ -1,5 +1,6 @@
 <html>
 <head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
   <title>Device Offline</title>
   <style type="text/css"> 
@@ -174,7 +175,7 @@ No internet connection.<br>
 I spent a long time making this
 </p>
 
-<button onclick="gonative.webview.reload()">
+<button id="retryButton" onclick="retryConnection()">
 Retry
 </button>
 
@@ -317,6 +318,24 @@ loop();
 </script>
 
 </div>
+  <script>
+    function retryConnection(){
+      var inGame = window.parent !== window;
+      if (inGame) {
+        // Shown on top of a running game: close the overlay, keep the run.
+        if (navigator.onLine) window.parent.hideOfflineScreen();
+        else document.getElementById('retryButton').innerText = 'Still offline';
+      } else if (window.gonative) {
+        window.gonative.webview.reload();
+      } else {
+        window.location.reload();
+      }
+    }
+    // Reload by itself when the connection comes back.
+    if (window.parent === window) {
+      window.addEventListener('online', function(){ window.location.reload(); });
+    }
+  </script>
   <script>
     var message = document.getElementById('message');
     var retryButton = document.getElementById('retryButton')
